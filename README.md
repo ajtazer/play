@@ -20,7 +20,7 @@ All rights to the games belong to their creators. This is only a fan-made way to
 
 ## How it runs
 
-Browsers dropped Flash years ago. Every game page uses [Ruffle](https://ruffle.rs), a free Flash emulator that runs in the browser, so there's nothing to install.
+Browsers dropped Flash years ago. Every game page uses [Ruffle](https://ruffle.rs), a free Flash emulator that runs in the browser, so there's nothing to install. The official 0.8.0 build is in `ruffle/`, so nothing loads from a CDN. To update it, replace the folder with the `web-selfhosted` zip from [Ruffle's releases](https://github.com/ruffle-rs/ruffle/releases).
 
 Each game lives in its own folder (`/age-of-war/`, `/fancy-pants-1/` …). Its files sit under `content/<original website>/<original path>`, the same layout [Flashpoint](https://flashpointarchive.org) uses. The shared `play.js` loads the game by its original web address and tells Ruffle to fetch any original address from `content/` instead. So the game thinks it's on its original site, and the files it asks the dead sites for (level packs, Armor Games' API) still load.
 
@@ -44,4 +44,4 @@ Nothing else in the games was changed.
 
 ## Licences
 
-The player in `dirplayer/` is built from dirplayer-rs and is licensed under the **GPL-3.0** (`dirplayer/LICENSE`). Its source is the upstream commit named in `dirplayer/README.md` plus `dirplayer/dirplayer-rs.patch`. The Ruffle files bundled with it are MIT/Apache-2.0 (`dirplayer/ruffle/`). Online-only features (Armor Games logins, high-score servers, shared player levels, Territory War Online's multiplayer) don't work, because those servers are gone.
+The player in `dirplayer/` is built from dirplayer-rs and is licensed under the **GPL-3.0** (`dirplayer/LICENSE`). Its source is the upstream commit named in `dirplayer/README.md` plus `dirplayer/dirplayer-rs.patch`. The Ruffle files in `ruffle/` and `dirplayer/ruffle/` are MIT/Apache-2.0. Online-only features (Armor Games logins, high-score servers, shared player levels, Territory War Online's multiplayer) don't work, because those servers are gone.

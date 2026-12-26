@@ -19,10 +19,12 @@ document.head.insertAdjacentHTML("beforeend",
   "border:1px solid #fff4;border-radius:4px;padding:4px 10px;text-decoration:none;opacity:.5}#menu:hover{opacity:1}</style>");
 addEventListener("DOMContentLoaded", () => document.body.insertAdjacentHTML("afterbegin", '<a id="menu" href="../">&larr; menu</a>'));
 const s = document.createElement("script");
-s.src = "https://unpkg.com/@ruffle-rs/ruffle@0.7.1/ruffle.js";
+s.src = "../ruffle/ruffle.js"; // Ruffle 0.8.0, self-hosted (see README)
 s.onload = () => {
   const p = RufflePlayer.newest().createPlayer();
   document.body.append(p);
   p.load({ url: swf });
 };
+s.onerror = () => document.body.insertAdjacentHTML("beforeend",
+  '<p style="color:#fff;font:600 15px sans-serif;text-align:center;margin-top:45vh">Couldn\'t load the Flash player. Check your connection and reload.</p>');
 document.head.append(s);
