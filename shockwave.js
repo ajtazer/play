@@ -2,6 +2,8 @@
 // <script src="../shockwave.js" data-dir="content/<original host>/<path>/"
 //   data-launch='"{dir}wrapper.dcr" --do "member(&apos;gameUrl&apos;).text = &apos;{dir}game.dcr&apos;"'></script>
 // data-launch is the game's Flashpoint launch command; {dir} becomes the absolute URL of data-dir.
+// data-flash-wait (ms, default 0, max 3000) is how long each Flash menu gets to start before the game fills it in.
+// Set it to 3000 if menus show "undefined" or "NaN"; leave it out otherwise, because every menu waits the full time.
 // Keeping the original host in the path matters: these games only run if their path contains it.
 const s = document.currentScript;
 const dir = new URL(s.dataset.dir, location.href).href;
@@ -20,15 +22,20 @@ addEventListener("DOMContentLoaded", () => {
   embed.src = command.match(/^"([^"]+)"/)[1];
   embed.width = 800; embed.height = 600; embed.type = "application/x-director";
   host.append(embed);
-  document.body.append(host);
+  const msg = document.createElement("p");
+  msg.textContent = "Loading the Shockwave player...";
+  msg.style = "color:#fff;font:600 15px sans-serif";
+  document.body.append(msg);
 
   const player = document.createElement("script");
   player.src = "../dirplayer/dirplayer-polyfill.js";
   player.dataset.manualInit = "";
   player.onload = () => {
-    // The menus' Flash never answers dirplayer's ActionScript probe; skip the 3 s wait for it.
-    DirPlayer.configureFlash({ asInitWaitMs: 0 });
+    // The menus' Flash never answers dirplayer's ActionScript probe, so it always waits this long.
+    DirPlayer.configureFlash({ asInitWaitMs: +(s.dataset.flashWait || 0) });
+    msg.replaceWith(host); // not earlier: until the player takes over, Chrome says "This plug-in is not supported"
     DirPlayer.init();
   };
+  player.onerror = () => { msg.textContent = "Couldn't load the Shockwave player. Check your connection and reload."; };
   document.body.append(player);
 });
